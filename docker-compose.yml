@@ -66,6 +66,36 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
+  # Live data: polls the Minnesota DOT feed every 20 seconds and stores 5-minute readings.
+  ingest-live:
+    build: ./services/ingest
+    entrypoint: ["python", "-m", "ingest.live"]
+    environment:
+      DATABASE_URL: postgresql://flowcast:flowcast@postgres:5432/flowcast
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Forecasts every live sensor as soon as it has a new reading, so live accuracy is scored automatically.
+  forecast-scheduler:
+    build: ./services/api
+    command: ["node", "dist/forecastWorker.js"]
+    environment:
+      DATABASE_URL: postgres://flowcast:flowcast@postgres:5432/flowcast
+      REDIS_URL: redis://redis:6379
+      ML_SERVICE_URL: http://ml:8000
+      FORECAST_SOURCES: mndot
+      FORECAST_INTERVAL_SECONDS: 60
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      ml:
+        condition: service_started
+    restart: unless-stopped
+
   # One-shot ingestion job. Run with: docker compose run --rm ingest --source webtris --incremental
   ingest:
     build: ./services/ingest
