@@ -151,7 +151,7 @@ HttpGet = Callable[[str], bytes]
 
 
 def urllib_get(url: str, timeout: float = 30) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent": "flowcast-ingest"})
+    request = urllib.request.Request(url, headers={"User-Agent": "traffic-flow-forecasting-ingest"})
     with urllib.request.urlopen(request, timeout=timeout) as res:
         return res.read()
 

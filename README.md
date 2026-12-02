@@ -1,12 +1,12 @@
-# FlowCast
+# Traffic Flow Forecasting
 
 **Short-term traffic flow forecasting for road sensors.**
 
-Traffic on a motorway follows strong daily and weekly patterns, but the exact flow 15, 30 or 60 minutes from now still depends on what is happening right now. FlowCast collects real readings from road sensors (vehicles per hour and average speed), stores them, and forecasts near-future traffic flow for each sensor. A dashboard shows every sensor on a map and compares what the model predicted against what actually happened, with error metrics, so you can see how good the forecasts really are.
+Traffic on a motorway follows strong daily and weekly patterns, but the exact flow 15, 30 or 60 minutes from now still depends on what is happening right now. This platform collects real readings from road sensors (vehicles per hour and average speed), stores them, and forecasts near-future traffic flow for each sensor. A dashboard shows every sensor on a map and compares what the model predicted against what actually happened, with error metrics, so you can see how good the forecasts really are.
 
 It runs on two kinds of real data:
 
-- **Live:** 20 freeway stations across Minneapolis–St Paul (I-94, I-35W, I-35E, I-494), from the Minnesota DOT detector feed, which updates every 30 seconds. FlowCast stores a reading every 5 minutes and forecasts the next hour as each one arrives, then scores those forecasts once the real traffic catches up.
+- **Live:** 20 freeway stations across Minneapolis–St Paul (I-94, I-35W, I-35E, I-494), from the Minnesota DOT detector feed, which updates every 30 seconds. The platform stores a reading every 5 minutes and forecasts the next hour as each one arrives, then scores those forecasts once the real traffic catches up.
 - **Historical:** 12 loop-detector sites on six motorways around London (M1, M3, M4, M11, M23, M40), from National Highways, used for long training history and backtesting.
 
 The project is built as a set of small services rather than a single script, so each part — ingestion, storage, model serving, API and UI — can be developed, tested and scaled on its own.
@@ -161,7 +161,7 @@ cd services/ingest && python3 -m venv .venv && .venv/bin/pip install -r requirem
 Integration tests for the API and ingestion run against a real PostgreSQL when `TEST_DATABASE_URL` is set, and are skipped otherwise. They drop and recreate the `public` schema, so point them at a throwaway database:
 
 ```bash
-docker run -d --name flowcast-testdb -e POSTGRES_USER=test -e POSTGRES_PASSWORD=test -e POSTGRES_DB=test -p 15433:5432 postgres:17
+docker run -d --name traffic-testdb -e POSTGRES_USER=test -e POSTGRES_PASSWORD=test -e POSTGRES_DB=test -p 15433:5432 postgres:17
 ```
 
 ```bash

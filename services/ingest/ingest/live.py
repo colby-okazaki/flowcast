@@ -103,7 +103,7 @@ class FiveMinuteAggregator:
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Poll the Minnesota DOT live feed into FlowCast")
+    p = argparse.ArgumentParser(description="Poll the Minnesota DOT live feed into the forecasting database")
     p.add_argument("--poll", type=parse_duration_seconds, default=timedelta(seconds=20), help="poll interval, e.g. 20s")
     p.add_argument("--dry-run", action="store_true", help="print readings instead of writing them")
     p.add_argument("--database-url", default=os.environ.get("DATABASE_URL"))

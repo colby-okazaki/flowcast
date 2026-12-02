@@ -134,7 +134,7 @@ export default function App() {
     <div className="layout">
       <header className="header">
         <div>
-          <h1>FlowCast</h1>
+          <h1>Traffic Flow Forecasting</h1>
           <p className="muted">Short-term traffic flow forecasting</p>
         </div>
         {sources.length > 1 && (
